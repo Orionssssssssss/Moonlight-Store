@@ -9,19 +9,23 @@ import { isMotionReduced } from "./motion-preference.js";
 const EDGE_FUNCTION = `${config.supabaseUrl}/functions/v1/discord-verify`;
 const STORE_ORIGIN = new URL(config.supabaseUrl).origin;
 
-// DOM
-const loading = document.getElementById("mv-loading");
-const success = document.getElementById("mv-success");
-const errorCard = document.getElementById("mv-error");
-const stepsOl = document.getElementById("mv-steps");
-const fill = document.getElementById("mv-fill");
-const progressLabel = document.getElementById("mv-progress-label");
-const progressPct = document.getElementById("mv-progress-pct");
-const sub = document.getElementById("mv-loading-sub");
-const countdownEl = document.getElementById("mv-countdown");
-const ringBar = document.querySelector(".mv-ring .bar");
-const retryBtn = document.getElementById("mv-retry");
-const noscriptLink = document.getElementById("mv-noscript-link");
+// DOM refs (preenchidas no init())
+let loading, success, errorCard, stepsOl, fill, progressLabel, progressPct, sub, countdownEl, ringBar, retryBtn, noscriptLink;
+
+function bindDOM() {
+  loading = document.getElementById("mv-loading");
+  success = document.getElementById("mv-success");
+  errorCard = document.getElementById("mv-error");
+  stepsOl = document.getElementById("mv-steps");
+  fill = document.getElementById("mv-fill");
+  progressLabel = document.getElementById("mv-progress-label");
+  progressPct = document.getElementById("mv-progress-pct");
+  sub = document.getElementById("mv-loading-sub");
+  countdownEl = document.getElementById("mv-countdown");
+  ringBar = document.querySelector(".mv-ring .bar");
+  retryBtn = document.getElementById("mv-retry");
+  noscriptLink = document.getElementById("mv-noscript-link");
+}
 
 // Estado dos steps
 const STEPS = [
@@ -155,6 +159,7 @@ function fillError(err) {
 }
 
 async function init() {
+  bindDOM();
   // Fundo silk
   const stage = document.querySelector(".mv-atmos");
   if (stage) {
