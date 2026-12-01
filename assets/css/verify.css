@@ -18,6 +18,25 @@
 
 * { box-sizing: border-box; }
 
+.skip {
+  position: absolute;
+  top: -100%;
+  left: 16px;
+  padding: 10px 14px;
+  background: var(--mv-brand);
+  color: #fff;
+  font-weight: 700;
+  border-radius: 8px;
+  z-index: 9999;
+  text-decoration: none;
+  transition: top .15s ease;
+}
+.skip:focus {
+  top: 16px;
+  outline: 2px solid var(--mv-brand-2);
+  outline-offset: 2px;
+}
+
 html {
   -webkit-text-size-adjust: 100%;
   background: var(--mv-bg);
