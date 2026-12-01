@@ -170,6 +170,20 @@ dialog { color: var(--text); background: #121a2a; border: 1px solid #4b5265; pad
 dialog::backdrop { background: #04070db8; backdrop-filter: blur(5px); animation: fade 180ms; }
 .modal { width: min(100% - 1.5rem, 620px); max-height: calc(100dvh - 1.5rem); border-radius: 1rem; }
 .modal[open] { animation: modal-in 210ms var(--ease); }
+.receipt-modal { width: min(100% - 1.5rem, 900px); }
+.receipt-tools { display: flex; align-items: center; gap: .45rem; }
+.receipt-tools .muted { font-size: .82rem; white-space: nowrap; }
+.receipt-tools .icon-button { width: 40px; height: 40px; font-size: 1.15rem; }
+.receipt-tools .icon-button[disabled] { opacity: .45; }
+.receipt-body { display: grid; place-items: center; gap: .65rem; background: #080d16; overflow: auto; }
+.receipt-body img { display: block; max-width: 100%; max-height: calc(100dvh - 13rem); width: auto; height: auto; border-radius: .6rem; background: #fff; box-shadow: 0 10px 32px #0009; }
+.receipt-body img[hidden] { display: none; }
+.receipt-body .notice { margin: 0; max-width: 34rem; }
+@media (max-width: 640px) {
+  .receipt-modal { width: 100%; max-width: none; height: 100dvh; max-height: 100dvh; border-radius: 0; margin: 0; }
+  .receipt-body img { max-height: calc(100dvh - 11rem); }
+  .receipt-tools .muted { display: none; }
+}
 .drawer { inset: 0 0 0 auto; width: min(100%, 435px); max-width: none; height: 100dvh; max-height: none; margin: 0; border-block: 0; border-right: 0; }
 .drawer[open] { display: flex; flex-direction: column; animation: drawer-in 275ms var(--ease-drawer); }
 dialog[open][data-keyboard-open], dialog[open][data-keyboard-open]::backdrop { animation: none; }

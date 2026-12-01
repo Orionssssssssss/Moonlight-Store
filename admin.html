@@ -68,6 +68,20 @@
     <div class="dialog-header"><h2 id="editor-title">Editar</h2><button type="button" class="icon-button" data-close aria-label="Fechar">×</button></div>
     <form class="dialog-body stack" id="editor-form"><div id="editor-fields" class="form-grid"></div><p id="editor-error" class="notice error" role="alert" hidden></p><button type="submit" class="button primary">Salvar</button></form>
   </dialog>
+  <dialog id="receipt-viewer" class="modal receipt-modal" aria-labelledby="receipt-title">
+    <div class="dialog-header">
+      <h2 id="receipt-title">Comprovante</h2>
+      <div class="receipt-tools">
+        <span id="receipt-caption" class="muted"></span>
+        <button type="button" class="icon-button" data-receipt-open aria-label="Abrir imagem em nova aba" title="Abrir em nova aba" disabled>↗</button>
+        <button type="button" class="icon-button" data-close aria-label="Fechar">×</button>
+      </div>
+    </div>
+    <div class="dialog-body receipt-body">
+      <img id="receipt-image" alt="Comprovante de pagamento do pedido" decoding="async">
+      <p id="receipt-error" class="notice error" role="alert" hidden></p>
+    </div>
+  </dialog>
   <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
   <script src="assets/js/page-entry.js" data-entry="admin"></script>
 </body>

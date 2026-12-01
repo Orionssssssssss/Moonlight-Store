@@ -192,21 +192,46 @@ function entityTable(entity, rows) {
   ]));
 }
 
+const receiptViewer = $("#receipt-viewer");
+const receiptImage = $("#receipt-image");
+const receiptCaption = $("#receipt-caption");
+const receiptError = $("#receipt-error");
+const receiptOpen = receiptViewer && $("[data-receipt-open]", receiptViewer);
+let receiptURL = "";
+
+function releaseReceipt() {
+  receiptImage.removeAttribute("src");
+  receiptURL = "";
+  receiptOpen?.setAttribute("disabled", "");
+  receiptCaption.textContent = "";
+  setNotice(receiptError, "");
+}
+
+function viewReceipt(url, row) {
+  receiptURL = url;
+  receiptCaption.textContent = "Pedido #" + row.order_number;
+  receiptOpen?.toggleAttribute("disabled", !url);
+  setNotice(receiptError, "");
+  receiptImage.hidden = false;
+  receiptImage.onerror = () => {
+    receiptImage.hidden = true;
+    setNotice(receiptError, "Não foi possível exibir o comprovante. O link expira em 1 minuto; gere outro.");
+  };
+  receiptImage.onload = () => { receiptImage.hidden = false; };
+  receiptImage.src = url;
+  showDialog(receiptViewer);
+}
+
 function orderControls(row) {
   const buttons = [];
-  if (row.receipt_path) buttons.push(action("Abrir comprovante", async event => {
+  if (row.receipt_path) buttons.push(action("Ver comprovante", async event => {
     const target = event.currentTarget;
     await busy(target, "Carregando…", async () => {
       try {
         const receipt = await storeApi("admin_receipt", { number: String(row.order_number) }, "admin");
         const url = safeURL(receipt.receipt_link);
         if (!url) throw new Error("Comprovante indisponível.");
-        const link = el("a", { class: "button secondary", href: url, target: "_blank", rel: "noopener noreferrer" }, "Ver arquivo (link temporário)");
-        target.replaceWith(link);
-        link.focus();
-        setTimeout(() => {
-          if (link.isConnected) link.replaceWith(target);
-        }, 55_000);
+        viewReceipt(url, row);
       } catch (error) { toast(error.message, true); }
     });
   }));
@@ -477,6 +502,11 @@ editorForm.addEventListener("submit", event => {
 });
 
 bindDialog(editor);
+if (receiptViewer) {
+  bindDialog(receiptViewer);
+  receiptViewer.addEventListener("close", releaseReceipt);
+  receiptOpen?.addEventListener("click", () => { if (receiptURL) window.open(receiptURL, "_blank", "noopener"); });
+}
 for (const tab of $$("[data-tab]")) tab.addEventListener("click", () => selectTab(tab.dataset.tab));
 const adminTabs = $("#admin-tabs");
 const verticalTabs = matchMedia("(min-width: 751px)");
