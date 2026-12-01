@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR" data-type="verify">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080e1b">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Verificação · Moonlight Store</title>
+  <link rel="icon" href="assets/images/moonlight-logo-48.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap">
+  <link rel="stylesheet" href="assets/css/verify.css">
+  <script type="module" src="assets/js/verify-page.js"></script>
+</head>
+<body class="mv-page">
+  <a class="skip" href="#mv-main">Pular para o conteúdo</a>
+
+  <div class="mv-atmos" aria-hidden="true">
+    <div class="mv-aurora"></div>
+    <canvas class="silk-canvas mv-silk" aria-hidden="true"></canvas>
+  </div>
+
+  <main id="mv-main" class="mv-wrap" tabindex="-1">
+    <noscript class="mv-noscript">Ative o JavaScript para concluir a verificação. <a href="#" id="mv-noscript-link">Abrir Discord sem verificação</a></noscript>
+
+    <article class="mv-card" aria-hidden="true" id="mv-loading" hidden>
+      <header class="mv-loader-head">
+        <div class="mv-orb" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="31.4 31.4" /></svg></div>
+        <h1 class="mv-title">Verificando...</h1>
+        <p class="mv-sub" id="mv-loading-sub">Validando seu link seguro</p>
+      </header>
+      <ol class="mv-steps" id="mv-steps" aria-label="Etapas de verificação"></ol>
+      <div class="mv-progress" aria-label="Progresso geral">
+        <div class="mv-progress-top">
+          <span id="mv-progress-label">Iniciando</span>
+          <b id="mv-progress-pct">0%</b>
+        </div>
+        <div class="mv-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="mv-fill" id="mv-fill" style="width: 6%;"></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="mv-card" id="mv-success" hidden>
+      <header class="mv-head">
+        <span class="mv-dot" aria-hidden="true"></span>
+        <span class="mv-label">Verificação</span>
+        <span class="mv-brand" id="mv-brand">Moonlight Store</span>
+      </header>
+
+      <div class="mv-identity" id="mv-identity">
+        <div class="mv-avatar-slot">
+          <img class="mv-avatar" id="mv-avatar" alt="" />
+          <span class="mv-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" fill="currentColor"/></svg></span>
+        </div>
+        <div>
+          <div class="mv-name-row">
+            <span class="mv-name" id="mv-name">Usuário</span>
+            <svg class="mv-name-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9.59 9.59z" fill="currentColor"/></svg>
+          </div>
+          <span class="mv-handle" id="mv-handle">@usuario</span>
+        </div>
+        <span class="mv-pill" id="mv-pill" hidden><span class="mv-bulb" aria-hidden="true"></span>Verificado</span>
+      </div>
+
+      <div class="mv-meta">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z" fill="currentColor"/></svg>
+        <span id="mv-verified-at">Agora mesmo</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" fill="currentColor"/></svg>
+        <span id="mv-guild-count">0 servidores</span>
+      </div>
+
+      <div class="mv-server">
+        <div class="mv-server-icon" id="mv-server-icon" aria-hidden="true"></div>
+        <div class="mv-server-body">
+          <div class="mv-server-label">Servidor</div>
+          <div class="mv-server-name"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.21c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z" fill="currentColor"/></svg><span id="mv-server-name">Servidor</span></div>
+        </div>
+        <span class="mv-role" id="mv-role"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9.59 9.59z" fill="currentColor"/></svg><span>Membro Verificado</span></span>
+      </div>
+
+      <div class="mv-actions">
+        <a class="mv-btn mv-btn-primary" id="mv-join" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" fill="currentColor"/></svg>
+          <span>Acessar servidor</span>
+        </a>
+        <a class="mv-btn mv-btn-ghost" id="mv-config" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>
+          <span>Minhas Autorizações</span>
+        </a>
+      </div>
+
+      <footer class="mv-foot">
+        <span class="mv-redirect" id="mv-redirect"><b id="mv-countdown">10</b><span class="mv-lbl">s</span></span>
+        <svg class="mv-ring" viewBox="0 0 22 22" aria-hidden="true"><circle class="track" cx="11" cy="11" r="9.9"></circle><circle class="bar" cx="11" cy="11" r="9.9" stroke-dasharray="62.2" stroke-dashoffset="62.2"></circle></svg>
+      </footer>
+    </article>
+
+    <article class="mv-card" id="mv-error" hidden>
+      <div class="mv-state">
+        <div class="mv-state-orb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" fill="currentColor"/></svg></div>
+        <h2 class="mv-title" id="mv-error-title">Algo deu errado</h2>
+        <p class="mv-sub" id="mv-error-message">Não foi possível concluir a verificação.</p>
+        <div class="mv-note" id="mv-error-hint"><strong>Dica:</strong> Tente novamente clicando no botão de verificação no servidor.</div>
+      </div>
+      <div class="mv-actions">
+        <a class="mv-btn mv-btn-primary" id="mv-retry" href="#">Tentar novamente</a>
+      </div>
+      <p class="mv-secure" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 2c3.07 0 5.9 1.29 8 3.3V20c-3.07-1.95-6.1-4-9-4s-5.93 2.05-9 4V6.3c2.1-2.01 4.93-3.3 8-3.3z" fill="currentColor"/></svg>Seguro e reversível</p>
+      <p class="mv-signature">Desenvolvido por Moonlight Store</p>
+    </article>
+  </main>
+</body>
+</html>

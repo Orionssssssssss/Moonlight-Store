@@ -1,0 +1,91 @@
+.premium {
+  --glass-edge: #a1c2ef67;
+  --glass-sheen: radial-gradient(ellipse at 24% -15%, #e1f1ff4d, #a3caf51d 34%, transparent 68%);
+  --glass-caustic: radial-gradient(ellipse at 86% 116%, #6bb0fe38, transparent 47%);
+  --glass-rim: inset 0 1px 0 #e5f3ff55, inset 1px 0 0 #a8ceff22, inset 0 -1px 0 #8abaff23;
+}
+
+.premium :is(
+  .category, .product, .review-card, .review-empty, .empty,
+  .studio-section, .event-feature, .help-channel, .help-faq,
+  .product-showcase, .product-option, .panel, .order-card, .account-portal,
+  .account-profile, .stat, .admin-table, .summary, .modal, .drawer
+) {
+  border-color: var(--glass-edge);
+  background:
+    var(--glass-tint, linear-gradient(transparent, transparent)),
+    var(--glass-sheen),
+    var(--glass-caustic),
+    var(--glass-body, #101e32);
+  box-shadow: var(--glass-rim), 0 13px 38px -18px #020710dd;
+}
+
+.premium .category {
+  --glass-tint: radial-gradient(ellipse at 90% 0%, color-mix(in srgb, var(--tone) 20%, transparent), transparent 69%);
+}
+
+.premium :is(.review-card, .review-empty, .help-faq, .product-purchase, .order-card) {
+  --glass-fill: #0e192bc9;
+}
+
+.premium :is(.modal, .drawer) { --glass-body: #0e192cec; }
+
+.premium :is(.summary, .product-option, .account-profile, .account-card) {
+  --glass-body: #132038d9;
+  --glass-sheen: linear-gradient(150deg, #c4e0ff19, transparent 54%);
+}
+
+.premium .product-option:has(:checked) {
+  --glass-tint: linear-gradient(145deg, #ffc74f23, transparent 70%);
+  background:
+    var(--glass-tint),
+    var(--glass-sheen),
+    var(--glass-body);
+}
+
+.premium .help-faq details { background: #0a1729b3; }
+.premium .help-faq details[open] { background: #203755ab; }
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .premium :is(
+    .category, .product, .review-card, .review-empty, .empty,
+    .studio-section, .event-feature, .help-channel, .help-faq,
+    .product-showcase, .panel, .order-card, .account-portal, .stat, .admin-table
+  ) {
+    --glass-body: var(--glass-fill, #14253caa);
+    -webkit-backdrop-filter: blur(9px) saturate(135%);
+    backdrop-filter: blur(9px) saturate(135%);
+  }
+
+  .premium :where(.account-portal, .modal, .drawer) .panel {
+    --glass-body: #132038d9;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  @media (max-width: 600px) {
+    .premium :is(.category, .product, .review-card, .help-channel) {
+      -webkit-backdrop-filter: blur(5px) saturate(125%);
+      backdrop-filter: blur(5px) saturate(125%);
+    }
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .premium :is(.category, .product, .review-card, .help-channel, .product-option):hover {
+    --glass-rim: inset 0 1px 0 #ecf7ff80, inset 1px 0 0 #a8ceff33, inset 0 -1px 0 #8abaff2b;
+    --glass-edge: #aacdf69e;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .premium :is(
+    .category, .product, .review-card, .review-empty, .empty,
+    .studio-section, .event-feature, .help-channel, .help-faq,
+    .product-showcase, .panel, .order-card, .account-portal, .stat, .admin-table
+  ) {
+    --glass-body: #101e32;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

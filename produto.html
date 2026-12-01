@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080e1b">
+  <meta name="description" content="Veja preço, opções e entrega dos produtos da Moonlight Store.">
+  <title>Produto | Moonlight Store</title>
+  <link rel="icon" href="assets/images/moonlight-logo-48.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Manrope:wght@400..800&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/moonlight.css">
+  <link rel="stylesheet" href="assets/css/product-page.css">
+  <link rel="stylesheet" href="assets/css/premium.css">
+  <link rel="stylesheet" href="assets/css/cinematic.css">
+  <link rel="stylesheet" href="assets/css/liquid-glass.css">
+  <link rel="stylesheet" href="assets/css/launch.css">
+  <script src="assets/js/page-entry.js" data-entry="cinematic"></script>
+</head>
+<body class="moonlight-shop premium">
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topbar"><div class="shell topbar-inner">
+  <a class="brand" href="./" data-home aria-label="Moonlight Store, início"><img class="brand-logo" src="assets/images/moonlight-logo-120.png" width="44" height="40" alt=""><span>Moonlight<span class="brand-store">Store</span></span></a>
+  <nav class="nav-links" aria-label="Menu principal">
+    <a href="./#categorias" data-section-link="categorias">Categorias</a>
+    <a href="./#catalogo" data-catalog-link>Catálogo</a>
+    <a href="./#como-funciona" data-section-link="como-funciona">Como comprar</a>
+    <a href="./#suporte" data-section-link="suporte">Suporte</a>
+  </nav>
+  <div class="header-actions">
+    <a class="button secondary header-search" data-search-link href="./?buscar=1#catalogo" aria-label="Buscar na loja" title="Buscar na loja"><span class="search-glyph" aria-hidden="true"></span></a>
+    <a class="button secondary account-link" id="product-account" href="pedidos.html#conta" aria-label="Minha conta"><span class="account-glyph" aria-hidden="true"></span><span class="account-label">Minha conta</span></a>
+    <a class="button cart-trigger" id="product-cart" href="./?carrinho=1" aria-label="Carrinho"><span class="bag-glyph" aria-hidden="true"></span><span class="cart-label">Carrinho</span><span class="cart-count" id="product-cart-count">0</span></a>
+  </div>
+</div></header>
+  <div class="demo-banner" data-demo hidden>Demonstração com produtos e pagamentos simulados</div>
+  <main class="shell subpage product-page" id="conteudo" tabindex="-1">
+    <nav class="product-breadcrumb" aria-label="Navegação do produto"><a href="./#catalogo" data-catalog-link>Catálogo</a><span id="product-crumb" aria-current="page" hidden></span></nav>
+    <p id="product-state" role="status">Carregando produto…</p>
+    <div id="product-content" hidden>
+      <div class="product-layout">
+        <figure class="product-showcase" id="product-image"></figure>
+        <section class="panel product-purchase" aria-labelledby="product-name">
+          <p class="moon-eyebrow" id="product-category"></p>
+          <h1 id="product-name"></h1>
+          <dl class="product-facts" id="product-facts"></dl>
+          <div id="product-price" class="detail-price" aria-live="polite"></div>
+          <fieldset class="product-variations" id="product-variations" hidden>
+            <legend>Escolha sua opção</legend><div id="product-options"></div>
+          </fieldset>
+          <div class="product-purchase-actions" id="product-actions"></div>
+          <aside class="purchase-help" aria-label="Ajuda com a compra">
+            <p id="purchase-help-copy"></p>
+            <div class="purchase-help-links"><a href="legal.html?pagina=reembolso" data-legal-link="reembolso">Política de reembolso</a><a href="pedidos.html" data-orders-link>Meus pedidos</a><a data-support hidden>Falar com o suporte</a></div>
+          </aside>
+        </section>
+        <section class="panel product-about" aria-labelledby="product-about-title">
+          <h2 id="product-about-title">Sobre este produto</h2>
+          <p id="product-description" class="detail-description"></p>
+          <div id="product-instructions" hidden><h3>Entrega e instruções</h3><p id="product-delivery-copy" class="detail-description"></p></div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="footer"><div class="shell footer-grid">
+  <div><a class="brand" href="./" data-home aria-label="Moonlight Store, início"><img class="brand-logo" src="assets/images/moonlight-logo-120.png" width="44" height="40" alt=""><span>Moonlight<span class="brand-store">Store</span></span></a><p>Assinaturas, soluções para Discord<br>e sites sob medida.</p></div>
+  <div><h2>Explore</h2><a href="./#catalogo" data-catalog-link>Catálogo</a><a href="pedidos.html" data-orders-link>Meus pedidos</a><a href="eventos.html" data-events-page>Eventos</a><a href="./#afiliados" data-section-link="afiliados">Afiliados</a></div>
+  <div data-contact-group><h2>Atendimento</h2><a data-discord hidden>Discord da loja</a><a data-support hidden>E-mail de suporte</a><p data-hours hidden></p></div>
+  <div><h2>Informações</h2><a href="legal.html?pagina=termos" data-legal-link="termos">Termos de uso</a><a href="legal.html?pagina=privacidade" data-legal-link="privacidade">Privacidade</a><a href="legal.html?pagina=reembolso" data-legal-link="reembolso">Reembolso</a></div>
+</div><div class="shell footer-end"><span>© 2026 Moonlight Store</span><span data-supplier hidden></span><a href="#conteudo">Voltar ao topo ↑</a></div></footer>
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+  <script src="assets/js/page-entry.js" data-entry="product-page"></script>
+</body>
+</html>

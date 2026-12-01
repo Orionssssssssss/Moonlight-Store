@@ -1,0 +1,198 @@
+.review-heading { align-items: center; gap: .85rem; flex-wrap: wrap; }
+.review-controls { display: flex; align-items: center; gap: .35rem; }
+.review-actions { display: flex; align-items: center; gap: .65rem; flex-wrap: wrap; }
+.review-window {
+  position: relative;
+  block-size: 266px;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+.review-scene {
+  position: absolute;
+  inset: 0;
+  perspective: var(--review-radius, 720px);
+  perspective-origin: 50% 50%;
+}
+.review-card {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  inline-size: var(--review-width, 270px);
+  block-size: 218px;
+  margin-inline-start: calc(var(--review-width, 270px) * -.5);
+  margin-block-start: -109px;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  align-items: start;
+  gap: .75rem;
+  padding: 1rem 1.1rem;
+  overflow: hidden;
+  color: #f3f7ff;
+  text-align: left;
+  border: 1px solid #88a8da4c;
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse at 80% 0%, color-mix(in srgb, var(--blue) 15%, transparent), transparent 62%),
+    linear-gradient(148deg, #17233b, #0f182a);
+  box-shadow: inset 0 1px 1px #b1caff24, 0 10px 30px #03061166;
+  backface-visibility: hidden;
+}
+.review-card:hover, .review-card:focus-visible { border-color: var(--blue); }
+.review-card:focus-visible { outline-offset: -4px; }
+.review-card-top, .review-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  min-inline-size: 0;
+}
+.review-card-top { justify-content: flex-start; gap: .65rem; }
+.review-byline { display: grid; gap: .1rem; min-inline-size: 0; }
+.review-initial {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: .65rem;
+  background: #91b7f91b;
+  color: #d0e0ff;
+  font-weight: 700;
+}
+.review-author, .review-product {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.review-stars { display: inline-flex; flex: none; color: var(--accent); letter-spacing: .08em; font-size: .87rem; white-space: nowrap; }
+.review-stars-muted { color: #738099; }
+.review-copy {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: #cbd7ec;
+  font-size: .925rem;
+  line-height: 1.48;
+  overflow-wrap: anywhere;
+}
+.review-card-foot { padding-block-start: .55rem; border-top: 1px solid #88a4d233; }
+.review-product { color: #edf3ff; font-size: .78rem; font-weight: 650; }
+.review-badge { flex: none; color: #b3c6df; font-size: .73rem; }
+.review-detail-copy { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.review-rating { padding: 0; margin: 0; border: 0; min-inline-size: 0; }
+.review-rating legend { padding: 0; color: #f1f5ff; font-weight: 650; }
+.review-rating-options { display: flex; flex-wrap: wrap; gap: .35rem; margin-block-start: .4rem; }
+.review-rate-option { position: relative; cursor: pointer; }
+.review-rate-option input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  clip-path: inset(50%);
+  opacity: 0;
+}
+.review-rate-option > span {
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  color: #9dacca;
+  background: #101a2b;
+  border: 1px solid #405170;
+  border-radius: 10px;
+  font-size: 1.3rem;
+}
+.review-rate-option:has(input:checked) > span,
+.review-rate-option:has(~ .review-rate-option input:checked) > span {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 65%, #405170);
+}
+.review-rate-option:hover > span { color: var(--accent); }
+.review-rate-option input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 480px) {
+  .review-window { block-size: 240px; }
+  .review-card { padding: .8rem; }
+  .review-card-foot { flex-wrap: wrap; }
+}
+.premium .reviews {
+  scroll-margin-top: 1rem;
+}
+.premium .review-heading {
+  align-items: end;
+}
+.review-heading #reviews-message {
+  margin-top: .65rem;
+}
+.review-empty {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(.85rem, 2.4vw, 1.5rem);
+  padding: clamp(1rem, 3.5vw, 2.1rem);
+  border: 1px solid #84b1e147;
+  border-radius: .8rem;
+  background: radial-gradient(ellipse at 0% 5%, #203c65, transparent 60%), #111c30e8;
+}
+.review-empty-icon {
+  display: grid;
+  place-items: center;
+  width: clamp(2.6rem, 5vw, 3.65rem);
+  aspect-ratio: 1;
+  border: 1px solid #ffc74f66;
+  border-radius: 50%;
+  background: #ffc74f12;
+  color: var(--brand-gold);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+}
+.review-empty h3 { font-size: clamp(1rem, 2vw, 1.35rem); }
+.review-empty p { margin-top: .35rem; max-width: 54ch; color: var(--muted); font-size: .87rem; }
+.review-empty .button { justify-self: start; }
+@media (max-width: 650px) {
+  .review-empty { grid-template-columns: auto minmax(0, 1fr); }
+  .review-empty .button { grid-column: 2; }
+}
+.reviews .review-window {
+  block-size: 280px;
+  background: radial-gradient(ellipse at 50% 52%, #203e6940, transparent 70%);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.reviews .review-controls .icon-button {
+  background: #101d31;
+  color: var(--text);
+}
+.reviews .review-controls .icon-button:hover {
+  border-color: var(--blue);
+}
+.reviews .review-card {
+  border-color: #56779e;
+  border-radius: .7rem;
+  background: linear-gradient(155deg, #213553, #15243b 68%, #142036);
+  box-shadow: 0 16px 38px #040a15a6;
+}
+.reviews .review-card:hover,
+.reviews .review-card:focus-visible {
+  border-color: var(--brand-gold);
+}
+.reviews .review-initial {
+  border-radius: 50%;
+  background: #304b70;
+  color: #e0edff;
+}
+.reviews .review-card-foot {
+  gap: .4rem .6rem;
+}
+.reviews .review-badge {
+  color: #c4d6ee;
+  font-size: .68rem;
+}
+@media (max-width: 480px) {
+  .reviews .review-window {
+    block-size: 250px;
+    mask-image: none;
+  }
+  .reviews .review-card {
+    padding: .8rem;
+  }
+}

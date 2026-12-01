@@ -1,0 +1,412 @@
+/* Identidade da Moonlight e composição das páginas. */
+:root {
+  --accent: #ffbd53;
+  --blue: #79b9ff;
+  --backdrop: #080e1b;
+}
+
+.moonlight-shop {
+  --text: #f1f5fd;
+  --muted: #b0bed5;
+  --surface: color-mix(in srgb, var(--backdrop) 72%, #23324e);
+  --card: color-mix(in srgb, var(--backdrop) 60%, #263a5a);
+  --line: #8da8d438;
+  --page-gap: clamp(2.7rem, 6.1vw, 5.25rem);
+  color: var(--text);
+  background: var(--backdrop);
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.moonlight-shop h1, .moonlight-shop h2, .moonlight-shop h3 {
+  font-family: "Space Grotesk", Inter, system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.moonlight-shop .shell { width: min(1240px, calc(100% - clamp(1.75rem, 6vw, 5rem))); }
+.moonlight-shop .topbar {
+  background: color-mix(in srgb, var(--backdrop) 93%, transparent);
+  border-color: #8da8d427;
+}
+.moonlight-shop .topbar-inner { min-height: 74px; }
+.moonlight-shop .nav-links { gap: clamp(.65rem, 2.2vw, 2rem); }
+.moonlight-shop .brand-store, .moonlight-shop .gold, .moonlight-shop .link-button { color: var(--accent); }
+.moonlight-shop :focus-visible { outline-color: var(--accent); }
+.moonlight-shop .button.primary {
+  background: var(--accent);
+  color: #15110b;
+  border-color: transparent;
+  box-shadow: inset 0 1px #fff5, 0 6px 18px #03081250;
+}
+.moonlight-shop .button.primary:hover:not(:disabled) { background: color-mix(in srgb, var(--accent), white 17%); }
+.moonlight-shop .button.secondary { background: #a1b9ef0a; border-color: #8ba9db46; }
+.moonlight-shop .button.secondary:hover:not(:disabled) { background: #a1b9ef17; border-color: #8ba9db80; }
+.moonlight-shop .cart-trigger { color: #fff1d9; background: #f8bd5312; border-color: #f8bd534d; }
+.moonlight-shop .cart-trigger:hover { background: #f8bd5321; }
+.moonlight-shop .cart-count { background: var(--accent); color: #15110b; font-variant-numeric: tabular-nums; }
+.moonlight-shop .store { padding-block: clamp(1.05rem, 3vw, 2.65rem) var(--page-gap); }
+
+.moon-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+  align-items: center;
+  min-height: clamp(420px, 43vw, 548px);
+  overflow: hidden;
+  border: 1px solid #96b5e244;
+  border-radius: clamp(1.15rem, 2.6vw, 2rem);
+  background: linear-gradient(128deg, #111c2e, #0b1422 52%, #101e32);
+  box-shadow: 0 22px 64px #0409134d, inset 0 1px #c9e0ff13;
+}
+.moon-hero::before, .moon-hero::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+}
+.moon-hero::before {
+  inset: 0 0 0 28%;
+  background: linear-gradient(90deg, #0c1625, transparent 44%), url("../images/horizonte-lunar.webp") center 55% / cover;
+}
+.moon-hero::after {
+  inset: 0;
+  background: radial-gradient(ellipse at 76% 45%, color-mix(in srgb, var(--blue) 14%, transparent), transparent 57%);
+}
+.moon-copy {
+  z-index: 1;
+  min-width: 0;
+  padding: clamp(1.65rem, 5vw, 4.4rem) 0 clamp(1.65rem, 5vw, 4.4rem) clamp(1.6rem, 5.4vw, 4.75rem);
+}
+.moon-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  margin: 0 0 .7rem;
+  color: var(--accent);
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  font-size: .78rem;
+  font-weight: 750;
+}
+.moon-copy h1 {
+  max-width: 14ch;
+  font-size: clamp(2.45rem, 5.15vw, 4.75rem);
+  font-weight: 700;
+  letter-spacing: -.069em;
+  line-height: 1.005;
+}
+.moon-copy h1 em {
+  display: block;
+  color: var(--accent);
+  font-style: normal;
+}
+.moon-copy .hero-description {
+  color: #c5d2e7;
+  font-size: clamp(1rem, 1.42vw, 1.12rem);
+  max-width: 40ch;
+  margin-block: 1.15rem 1.45rem;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.moon-copy .hero-actions { gap: .55rem; }
+.moon-copy .button { box-shadow: none; }
+.moon-copy .hero-actions .button { min-height: 48px; padding-inline: 1.1rem; }
+.moon-scene { position: relative; display: grid; place-items: center; min-height: 350px; }
+.event-mascot { width: min(72%, 335px); height: auto; filter: drop-shadow(0 17px 30px #030715bf); }
+
+.moon-benefits {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-block-end: 1px solid var(--line);
+}
+.moon-benefits > div {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  padding: 1.25rem clamp(.4rem, 2vw, 1.65rem);
+}
+.moon-benefits > div + div { border-inline-start: 1px solid var(--line); }
+.moon-benefits p { display: grid; gap: .1rem; min-width: 0; line-height: 1.35; }
+.moon-benefits strong { font-size: .95rem; }
+.moon-benefits small { color: var(--muted); font-size: .85rem; }
+.moon-benefits .benefit-icon { color: var(--blue); background: #5475a51b; border-color: #96b2dc38; }
+
+.moonlight-shop .store-section { margin-top: var(--page-gap); }
+.moonlight-shop .store-section .section-heading { margin-bottom: 1.15rem; }
+.moonlight-shop .section-heading h2, .moon-faq h2 {
+  font-size: clamp(1.65rem, 3.3vw, 2.58rem);
+  letter-spacing: -.055em;
+}
+.moonlight-shop .category-grid { gap: clamp(.55rem, 1.4vw, 1.05rem); }
+.moonlight-shop .category {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  align-content: start;
+  gap: .8rem;
+  min-height: 138px;
+  border-radius: 1rem;
+  padding: clamp(.7rem, 2vw, 1.15rem);
+  border-color: var(--line);
+  background: radial-gradient(ellipse at 13% 0%, color-mix(in srgb, var(--tone) 12%, transparent), transparent 74%), var(--surface);
+  box-shadow: inset 0 1px #f1f7ff0b;
+}
+.moonlight-shop .category[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--tone) 74%, var(--backdrop));
+  box-shadow: inset 0 1px color-mix(in srgb, var(--tone) 24%, transparent);
+}
+.moonlight-shop .category b { font-size: clamp(.98rem, 1.65vw, 1.17rem); }
+.moonlight-shop .category small { font-size: .875rem; line-height: 1.44; }
+.moonlight-shop .category-icon { color: var(--tone); }
+
+.hero-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .55rem 1rem;
+  margin-top: 1.15rem;
+}
+.hero-shortcut {
+  display: grid;
+  grid-template-columns: 1.25rem minmax(0, 1fr);
+  align-items: start;
+  gap: .5rem;
+  min-height: 44px;
+  padding: .55rem .2rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.hero-shortcut > span:first-child { color: var(--accent); text-align: center; }
+.hero-shortcut strong, .hero-shortcut small { display: block; }
+.hero-shortcut strong { color: var(--text); font-size: .875rem; }
+.hero-shortcut small { font-size: .81rem; }
+a.hero-shortcut:hover strong { color: var(--accent); text-decoration: underline; text-underline-offset: .18em; }
+
+.event-feature {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(1.2rem, 4vw, 3rem);
+  margin-top: clamp(1.7rem, 3.6vw, 3.5rem);
+  padding: clamp(1.25rem, 4vw, 2.7rem);
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--accent) 36%, #263651);
+  border-radius: 1.35rem;
+  background: radial-gradient(ellipse at 90% 7%, color-mix(in srgb, var(--blue) 24%, transparent), transparent 64%), var(--surface);
+}
+.event-feature h2 { margin-bottom: .55rem; font-size: clamp(1.6rem, 3.5vw, 2.55rem); }
+.event-feature p:not(.moon-eyebrow) { max-width: 60ch; color: var(--muted); overflow-wrap: anywhere; }
+.event-feature .actions:has(> button[hidden]:only-child) { display: none; }
+.event-feature .actions { margin-top: 1rem; }
+.event-numbers > strong {
+  display: block;
+  color: var(--accent);
+  font: 700 clamp(2.2rem, 4.5vw, 4rem)/1 "Space Grotesk", system-ui, sans-serif;
+  text-align: center;
+  letter-spacing: -.075em;
+}
+.countdown { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .35rem; margin-top: .85rem; }
+.countdown span { padding: .45rem .5rem; min-width: 3rem; text-align: center; border-radius: .72rem; background: #070e1b9c; color: var(--muted); font-size: .8rem; }
+.countdown b { display: block; color: var(--text); font-size: 1.12rem; font-variant-numeric: tabular-nums; }
+[data-event-theme="eclipse"] .moon-hero { border-color: color-mix(in srgb, var(--blue) 57%, transparent); }
+[data-event-theme="eclipse"] .moon-hero::after { background: radial-gradient(ellipse at 74% 48%, #886aff32, transparent 62%); }
+[data-event-theme="aurora"] .moon-hero::after { background: radial-gradient(ellipse at 75% 35%, color-mix(in srgb, var(--blue) 38%, transparent), transparent 63%); }
+
+.catalog-tools { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: .45rem .85rem; }
+.catalog-tools .search { flex: 1 1 11rem; width: min(17rem, 100%); }
+.catalog-tools .search input {
+  min-height: 46px;
+  border-radius: .7rem;
+  border-color: var(--line);
+  background: #0c1525;
+  font-size: 1rem;
+}
+.catalog-tools .search input:focus { border-color: var(--accent); }
+.catalog-tools .sort-control select { max-width: 10rem; }
+.catalog-review { white-space: nowrap; }
+.moonlight-shop .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.65rem, 1.4vw, 1.15rem); }
+.moonlight-shop :is(.empty, .panel, .order-card, .product, .stat, .admin-table) {
+  background-color: var(--surface);
+  border-color: var(--line);
+}
+.moonlight-shop .empty {
+  min-height: 200px;
+  padding: clamp(1rem, 4vw, 2rem);
+  background: radial-gradient(ellipse at 50% 0%, #789fea15, transparent 66%), var(--surface);
+}
+.moonlight-shop .empty h3 { font-size: clamp(1.25rem, 2.8vw, 1.7rem); }
+.moonlight-shop .empty p { overflow-wrap: anywhere; }
+.moonlight-shop .product-info { padding: clamp(.8rem, 2vw, 1.2rem); }
+.moonlight-shop .product-info h3 { font-size: clamp(1.15rem, 2vw, 1.38rem); }
+.moonlight-shop .product-info > p { white-space: pre-line; font-size: .92rem; }
+.moonlight-shop .product-category, .moonlight-shop .product-price strong { color: var(--accent); overflow-wrap: anywhere; }
+.moonlight-shop .product-buttons { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .45rem; }
+.moonlight-shop .product-buttons .button { font-size: .875rem; }
+.moonlight-shop .product-buttons > :first-child:last-child { grid-column: 1 / -1; }
+.moonlight-shop .product-buttons > a.button:has(+ .link-button) { grid-column: 1 / -1; }
+.moonlight-shop .product-buttons .link-button { grid-column: 1 / -1; justify-self: start; }
+.detail-image { width: 100%; max-height: 310px; object-fit: contain; background: #0a1120; border-radius: .75rem; }
+.detail-description { white-space: pre-line; overflow-wrap: anywhere; }
+
+.info-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.65rem, 1.45vw, 1.15rem); }
+.info-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .75rem;
+  padding: clamp(1rem, 2.6vw, 1.75rem);
+  border: 1px solid var(--line);
+  background: linear-gradient(155deg, #94b4e808, transparent 60%), var(--surface);
+  border-radius: 1rem;
+}
+.info-card h3 { font-size: clamp(1.21rem, 2.35vw, 1.57rem); }
+.info-card p { color: var(--muted); margin-bottom: .2rem; }
+.info-card a { margin-top: auto; }
+.info-icon {
+  display: grid;
+  place-items: center;
+  width: 2.65rem;
+  height: 2.65rem;
+  border-radius: .7rem;
+  color: var(--accent);
+  border: 1px solid #dab6713e;
+  background: #e4b76514;
+  font-size: 1.35rem;
+}
+
+.moon-faq { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.4fr); align-items: start; gap: clamp(1rem, 5vw, 3rem); }
+.moon-faq > div > p { margin: .65rem 0 1rem; color: var(--muted); }
+.faq-list { display: grid; gap: .55rem; }
+.faq-list details { border: 1px solid var(--line); border-radius: .82rem; background: var(--surface); }
+.faq-list details[open] { border-color: #a2bde76b; }
+.faq-list summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .7rem;
+  min-height: 46px;
+  padding: .85rem 1rem;
+  font-weight: 650;
+  list-style: none;
+  border-radius: inherit;
+}
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-indicator { flex: none; color: var(--accent); font-size: 1.15rem; line-height: 1; }
+.faq-indicator::after { content: "+"; }
+.faq-list details[open] .faq-indicator::after { content: "−"; }
+.faq-list p { padding: 0 1rem .85rem; color: var(--muted); }
+.faq-list a, .legal-contact a, .check-field a { color: var(--blue); text-decoration: underline; text-underline-offset: .14em; }
+
+.moonlight-shop .footer { background: color-mix(in srgb, var(--backdrop) 84%, #121f37); }
+.moonlight-shop .footer-grid { padding-block: clamp(1.6rem, 4vw, 3rem); }
+.moonlight-shop .footer h2 { color: var(--text); font-size: 1rem; }
+.moonlight-shop .footer :is(p, a:not(.brand)) { font-size: .875rem; overflow-wrap: anywhere; }
+
+.moonlight-shop .subpage { padding-block: clamp(1.4rem, 4.2vw, 3.5rem); }
+.page-heading { margin: 0 0 clamp(1.1rem, 3vw, 2rem); }
+.page-heading h1 { font-size: clamp(2.25rem, 5.8vw, 4rem); letter-spacing: -.065em; }
+.page-heading p:not(.moon-eyebrow) { color: var(--muted); margin-top: .55rem; max-width: 65ch; }
+.event-hero { min-height: 360px; }
+.event-hero .moon-copy h1 { font-size: clamp(2.45rem, 5.1vw, 4.25rem); }
+.moonlight-shop .order-layout { margin-top: clamp(1.45rem, 4vw, 2.6rem); gap: 1rem; }
+.moonlight-shop .order-layout > *, .moonlight-shop .order-details { min-width: 0; }
+.moonlight-shop .order-layout .panel, .moonlight-shop .order-card { padding: clamp(1rem, 3vw, 1.5rem); }
+.moonlight-shop .order-head, .moonlight-shop .summary-row { min-width: 0; overflow-wrap: anywhere; }
+.account-order { flex-wrap: wrap; }
+
+.legal-layout { display: grid; grid-template-columns: minmax(11rem, .32fr) minmax(0, 1fr); gap: clamp(.75rem, 3.5vw, 2.8rem); align-items: start; }
+.legal-layout .pills { flex-direction: column; margin: 0; padding: .22rem; }
+.legal-layout .pill { justify-content: flex-start; border-radius: .65rem; white-space: normal; text-align: left; }
+.legal-layout .pill[aria-current="page"] { color: var(--accent); border-color: #ffbc5372; background: #e6ae4c15; }
+.legal-layout article { padding: clamp(1rem, 4vw, 2.3rem); min-width: 0; }
+.legal-layout h1 { font-size: clamp(1.8rem, 4.2vw, 3.1rem); }
+.legal-copy { max-width: 74ch; gap: 1.4rem; }
+.legal-copy p { white-space: pre-wrap; color: #c9d5e9; overflow-wrap: anywhere; }
+.legal-copy h2 { font-size: clamp(1.15rem, 2vw, 1.45rem); margin-bottom: .35rem; }
+.legal-contact { margin-top: 1.4rem; color: var(--muted); overflow-wrap: anywhere; }
+
+.moonlight-shop .login { margin-top: clamp(1rem, 5vw, 3.5rem); padding: clamp(1.05rem, 4vw, 2rem); }
+.admin-overview { margin-bottom: 1.35rem; }
+.admin-workspace { display: grid; grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); align-items: start; gap: 1rem; }
+.moonlight-shop .admin-tabs {
+  top: 90px;
+  flex-direction: column;
+  overflow: visible;
+  gap: .2rem;
+  padding: .45rem;
+  margin: 0;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 1rem;
+}
+.moonlight-shop .admin-tabs .pill { justify-content: flex-start; background: transparent; border-color: transparent; border-radius: .6rem; }
+.moonlight-shop .admin-tabs .pill[aria-selected="true"] { color: var(--accent); background: #e9b65714; border-color: #edc57f42; }
+.moonlight-shop .admin-tabs .pill:not([aria-selected="true"]):hover { color: var(--text); background: #a7c9ff13; }
+#admin-panel { min-width: 0; }
+.admin-toolbar { justify-content: flex-start; }
+.admin-toolbar h2 { margin-right: auto; }
+.admin-wide { grid-column: 1 / -1; }
+.admin-wide textarea { min-height: 230px; }
+.moonlight-shop .stat { padding: .8rem clamp(.6rem, 2vw, 1.2rem); }
+.moonlight-shop .stat strong { color: var(--accent); overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.moonlight-shop .admin-table { scrollbar-width: thin; }
+.moonlight-shop th { background: #a3c0f70b; }
+.moonlight-shop td { overflow-wrap: anywhere; }
+.moonlight-shop .pagination { align-items: center; }
+
+@media (hover: hover) and (pointer: fine) {
+  .moonlight-shop .category:hover { border-color: color-mix(in srgb, var(--tone) 72%, var(--backdrop)); }
+}
+@media (max-width: 980px) {
+  .moonlight-shop .category-grid, .hero-shortcuts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .moonlight-shop .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .admin-workspace { grid-template-columns: minmax(0, 10.7rem) minmax(0, 1fr); }
+}
+@media (max-width: 750px) {
+  .moonlight-shop .topbar-inner { min-height: 62px; gap: .35rem .6rem; }
+  .moonlight-shop .nav-links { justify-content: flex-start; overflow: auto; scrollbar-width: none; gap: clamp(.65rem, 3.2vw, 1.15rem); }
+  .moonlight-shop .nav-links a { padding: .55rem 0; }
+  .moonlight-shop .header-actions { gap: .36rem; }
+  .moonlight-shop .account-link { font-size: .85rem; padding-inline: .6rem; white-space: nowrap; }
+  .moon-hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .moon-hero::before {
+    inset: 26% 0 0;
+    background: linear-gradient(#0f192b, transparent 48%), url("../images/horizonte-lunar.webp") center 55% / cover;
+  }
+  .moon-hero::after { background: radial-gradient(ellipse at 52% 75%, #648cca24, transparent 56%); }
+  [data-event-theme="eclipse"] .moon-hero::after { background-position: center 4rem; }
+  .moon-copy { padding: 1.65rem clamp(1rem, 5.7vw, 2rem) .4rem; }
+  .moon-copy h1 { font-size: clamp(2.05rem, 8.55vw, 3.65rem); }
+  .moon-copy .hero-description { margin-block: .8rem 1.05rem; }
+  .moon-copy .hero-actions .button { min-height: 44px; padding-inline: .75rem; }
+  .moonlight-shop .category-grid, .hero-shortcuts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .moon-benefits > div { align-items: flex-start; gap: .55rem; padding-inline: .45rem; }
+  .moon-benefits .benefit-icon { width: 2rem; height: 2rem; font-size: 1.05rem; }
+  .moon-benefits strong { font-size: .85rem; }
+  .moon-benefits small { font-size: .78rem; }
+  .moonlight-shop .store-section .section-heading { flex-wrap: wrap; }
+  .catalog-tools { justify-content: flex-start; }
+  .moon-faq, .event-feature, .legal-layout, .admin-workspace { grid-template-columns: minmax(0, 1fr); }
+  .event-numbers { max-width: 18rem; }
+  .event-numbers > strong { text-align: left; }
+  .event-hero .moon-scene { min-height: 260px; }
+  .info-grid { grid-template-columns: minmax(0, 1fr); }
+  .legal-layout .pills { flex-direction: row; flex-wrap: wrap; }
+  .moonlight-shop .admin-tabs { position: static; flex-direction: row; flex-wrap: wrap; }
+  .moonlight-shop .admin-tabs .pill { padding-inline: .6rem; }
+}
+@media (max-width: 480px) {
+  .moon-benefits > div { display: grid; gap: .4rem; }
+  .moon-benefits small { display: none; }
+  .moonlight-shop .product-grid { grid-template-columns: minmax(0, 1fr); }
+  .catalog-tools { width: 100%; }
+  .catalog-tools .search { flex: 1 0 100%; width: 100%; order: -1; }
+  .moonlight-shop .search input { padding-left: 1.9rem; font-size: 1rem; }
+  .moonlight-shop .footer-grid { gap: 1rem .7rem; }
+}
+@media (max-width: 360px) {
+  .moonlight-shop .account-link { font-size: .79rem; padding-inline: .38rem; }
+  .moonlight-shop .cart-trigger { padding-inline: .38rem; }
+  .moonlight-shop .nav-links a { font-size: .78rem; }
+}

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080e1b">
+  <meta name="description" content="Área de administração da Moonlight Store.">
+  <meta property="og:title" content="Painel — Moonlight Store">
+  <meta property="og:description" content="Área de administração da Moonlight Store.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/images/moonlight-hero.jpg">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Painel — Moonlight Store</title>
+  <link rel="icon" href="assets/images/moonlight-logo-48.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Manrope:wght@400..800&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/moonlight.css">
+  <link rel="stylesheet" href="assets/css/premium.css">
+  <link rel="stylesheet" href="assets/css/cinematic.css">
+  <link rel="stylesheet" href="assets/css/liquid-glass.css">
+  <link rel="stylesheet" href="assets/css/launch.css">
+  <script src="assets/js/page-entry.js" data-entry="cinematic"></script>
+</head>
+<body class="moonlight-shop premium">
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="./" aria-label="Moonlight Store, início"><img class="brand-logo" src="assets/images/moonlight-logo-120.png" width="44" height="40" alt=""><span>Moonlight<span class="brand-store">Painel</span></span></a>
+      <div class="actions"><a class="button secondary" href="./">Ver loja</a><button class="button secondary" id="logout" type="button" hidden>Sair</button></div>
+    </div>
+  </header>
+  <main class="shell subpage" id="conteudo" tabindex="-1">
+    <section class="panel stack login" id="admin-login">
+      <img src="assets/images/moonlight-logo-120.png" width="60" height="55" alt="">
+      <h1>Painel da loja</h1>
+      <p class="muted">Entre para gerenciar a Moonlight Store.</p>
+      <form class="stack" id="login-form" method="post">
+        <label>E-mail<input name="email" type="email" autocomplete="username" required></label>
+        <label>Senha<input name="password" type="password" autocomplete="current-password" required></label>
+        <p class="notice error" id="login-error" role="alert" hidden></p>
+        <button class="button primary" type="submit">Entrar</button>
+      </form>
+    </section>
+    <p id="admin-preview" class="notice" hidden>Painel de prévia local. O acesso é direto, as alterações ficam neste navegador e os pagamentos são simulados.</p>
+    <section id="admin-dashboard" hidden>
+      <div class="section-heading admin-overview"><div><h1>Painel da loja</h1><p class="muted">Resumo de todos os períodos</p></div><button class="button secondary" id="refresh-data" type="button">Atualizar dados</button></div>
+      <div class="stats-grid" id="stats"></div>
+      <div class="admin-workspace">
+        <div class="pills admin-tabs" id="admin-tabs" role="tablist" aria-label="Seções do painel">
+          <button class="pill" id="tab-products" type="button" role="tab" aria-selected="true" aria-controls="admin-panel" data-tab="products">Produtos</button>
+          <button class="pill" id="tab-categories" type="button" role="tab" aria-selected="false" aria-controls="admin-panel" tabindex="-1" data-tab="categories">Categorias</button>
+          <button class="pill" id="tab-orders" type="button" role="tab" aria-selected="false" aria-controls="admin-panel" tabindex="-1" data-tab="orders">Pedidos</button>
+          <button class="pill" id="tab-coupons" type="button" role="tab" aria-selected="false" aria-controls="admin-panel" tabindex="-1" data-tab="coupons">Cupons</button>
+          <button class="pill" id="tab-ml_store_events" type="button" role="tab" aria-selected="false" aria-controls="admin-panel" tabindex="-1" data-tab="ml_store_events">Eventos</button>
+          <button class="pill" id="tab-ml_store_cards" type="button" role="tab" aria-selected="false" aria-controls="admin-panel" tabindex="-1" data-tab="ml_store_cards">Atalhos</button>
+          <button class="pill" id="tab-ml_store_settings" type="button" role="tab" aria-selected="false" aria-controls="admin-panel" tabindex="-1" data-tab="ml_store_settings">Aparência</button>
+          <button class="pill" id="tab-ml_store_legal" type="button" role="tab" aria-selected="false" aria-controls="admin-panel" tabindex="-1" data-tab="ml_store_legal">Textos legais</button>
+          <button class="pill" id="tab-ml_affiliates" type="button" role="tab" aria-selected="false" aria-controls="admin-panel" tabindex="-1" data-tab="ml_affiliates">Afiliados</button>
+          <button class="pill" id="tab-ml_vip_members" type="button" role="tab" aria-selected="false" aria-controls="admin-panel" tabindex="-1" data-tab="ml_vip_members">Clientes VIP</button>
+        </div>
+        <div id="admin-panel" role="tabpanel" aria-labelledby="tab-products" tabindex="0"></div>
+      </div>
+    </section>
+  </main>
+  <dialog id="admin-editor" class="modal" aria-labelledby="editor-title">
+    <div class="dialog-header"><h2 id="editor-title">Editar</h2><button type="button" class="icon-button" data-close aria-label="Fechar">×</button></div>
+    <form class="dialog-body stack" id="editor-form"><div id="editor-fields" class="form-grid"></div><p id="editor-error" class="notice error" role="alert" hidden></p><button type="submit" class="button primary">Salvar</button></form>
+  </dialog>
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+  <script src="assets/js/page-entry.js" data-entry="admin"></script>
+</body>
+</html>
+
+

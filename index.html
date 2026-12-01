@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="pt-BR" data-type="shop">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080e1b">
+  <meta name="description" content="Assinaturas digitais, códigos de bots, servidores Discord e sites sob medida. Conheça a Moonlight Store.">
+  <meta property="og:title" content="Moonlight Store | Produtos e serviços digitais">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Moonlight Store">
+  <meta property="og:description" content="Assinaturas, soluções para Discord e sites sob medida.">
+  <meta property="og:image" content="assets/images/orbita-lunar.jpg">
+  <meta property="og:image:alt" content="Horizonte lunar, identidade visual da Moonlight Store">
+  <meta name="page-type" content="shop">
+  <meta name="site-kind" content="storefront">
+  <title>Moonlight Store | Produtos e serviços digitais</title>
+  <link rel="icon" href="assets/images/moonlight-logo-48.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Manrope:wght@400..800&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/moonlight.css">
+  <link rel="stylesheet" href="assets/css/product-reviews.css">
+  <link rel="stylesheet" href="assets/css/product-page.css">
+  <link rel="stylesheet" href="assets/css/premium.css">
+  <link rel="stylesheet" href="assets/css/cinematic.css">
+  <link rel="stylesheet" href="assets/css/liquid-glass.css">
+  <link rel="stylesheet" href="assets/css/launch.css">
+  <script src="assets/js/page-entry.js" data-entry="cinematic"></script>
+</head>
+<body class="moonlight-shop premium shop-home">
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topbar"><div class="shell topbar-inner">
+  <a class="brand" href="./" data-home aria-label="Moonlight Store, início"><img class="brand-logo" src="assets/images/moonlight-logo-120.png" width="44" height="40" alt=""><span>Moonlight<span class="brand-store">Store</span></span></a>
+  <nav class="nav-links" aria-label="Menu principal">
+    <a href="#categorias" >Categorias</a>
+    <a href="#catalogo" >Catálogo</a>
+    <a href="#como-funciona" >Como comprar</a>
+    <a href="#suporte" >Suporte</a>
+  </nav>
+  <div class="header-actions">
+    <button type="button" class="button secondary header-search" id="open-search" aria-label="Buscar na loja" aria-haspopup="dialog" title="Buscar na loja" hidden><span class="search-glyph" aria-hidden="true"></span></button>
+    <a class="button secondary account-link" data-account-link href="pedidos.html#conta" aria-label="Minha conta"><span class="account-glyph" aria-hidden="true"></span><span class="account-label">Minha conta</span></a>
+    <a class="button secondary account-link" href="admin.html" aria-label="Painel Admin" hidden id="admin-link"><span class="account-glyph" aria-hidden="true"></span><span class="account-label">Painel Admin</span></a>
+    <button type="button" class="button cart-trigger" id="open-cart" aria-haspopup="dialog" aria-label="Carrinho"><span class="bag-glyph" aria-hidden="true"></span><span class="cart-label">Carrinho</span><span class="cart-count" id="cart-count">0</span></button>
+  </div>
+</div></header>
+  <div class="demo-banner" data-demo hidden>Demonstração · Produtos e pagamentos simulados</div>
+  <main id="conteudo" tabindex="-1">
+    <noscript><p class="shell no-script">Ative o JavaScript para carregar o catálogo e usar a área de pedidos.</p></noscript>
+    <section class="premium-hero" aria-labelledby="hero-title">
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-network-fallback"><i></i><i></i><i></i></div>
+        <canvas class="hero-network"></canvas>
+      </div>
+      <div class="shell hero-layout">
+        <div class="hero-message">
+          <p class="eyebrow"><span aria-hidden="true"></span> Loja de produtos e serviços digitais</p>
+          <h1 id="hero-title">Tudo para o seu <br><em>universo digital.</em></h1>
+          <p id="hero-intro">Assinaturas, bots e servidores Discord. Sites sob medida para tirar seu projeto do papel.</p>
+          <div class="actions"><a class="button primary" href="#catalogo">Explorar catálogo <span aria-hidden="true">↗</span></a><a class="button secondary" href="#como-funciona">Como comprar</a></div>
+        </div>
+        <div class="hero-assurance">
+          <div><strong>Pagamento via Pix</strong><span>Conferência pela equipe</span></div>
+          <div><strong>Entrega digital</strong><span>Acompanhe em Meus pedidos</span></div>
+          <div><strong>Suporte no Discord</strong><span>Atendimento por ticket</span></div>
+        </div>
+      </div>
+    </section>
+    <section class="shell premium-section" id="categorias" aria-labelledby="category-title">
+      <div class="section-heading"><div><p class="eyebrow">Categorias</p><h2 id="category-title">O que você procura?</h2></div><button class="button secondary" id="all-categories" type="button" hidden>Ver catálogo <span aria-hidden="true">↗</span></button></div>
+      <div class="category-grid" id="categories"></div>
+      <aside class="hero-shortcuts" id="hero-shortcuts" aria-label="Atalhos da loja" hidden></aside>
+    </section>
+    <section class="shell event-feature" id="event-feature" aria-labelledby="event-name" hidden>
+      <div><p class="eyebrow">Campanha atual</p><h2 id="event-name"></h2><p id="event-offer"></p><div class="actions"><a class="button primary" href="eventos.html" data-event-link>Ver condições</a><button type="button" class="button secondary" id="event-coupon" hidden></button></div></div>
+      <div class="event-numbers"><strong id="event-discount"></strong><div class="countdown" aria-label="Tempo restante"><span><b data-time>00</b>dias</span><span><b data-time>00</b>horas</span><span><b data-time>00</b>min</span><span><b data-time>00</b>seg</span></div></div>
+    </section>
+    <section class="shell premium-section catalog" id="catalogo" aria-labelledby="catalog-title">
+      <div class="section-heading"><div><p class="eyebrow">Vitrine Moonlight</p><h2 id="catalog-title" tabindex="-1">Catálogo de produtos</h2><p id="results-count" class="muted" aria-live="polite"></p></div></div>
+      <div class="catalog-bar">
+        <form role="search" id="search-form" class="search"><span class="search-glyph" aria-hidden="true"></span><input id="search" type="search" maxlength="100" aria-label="Buscar produtos" placeholder="Buscar por produto ou categoria"></form>
+        <label class="sort-control" id="sort-control" hidden>Ordenar por <select id="sort"><option value="featured">Destaques</option><option value="low">Menor preço</option><option value="high">Maior preço</option><option value="name">Nome</option></select></label>
+      </div>
+      <div class="catalog-filters" id="filters" role="group" aria-label="Filtrar por categoria" hidden></div>
+      <button type="button" class="link-button clear-catalog" id="clear-catalog" hidden>Limpar busca e filtros</button>
+      <div id="products" class="product-grid" aria-busy="true"></div><div id="catalog-state" aria-live="polite"></div>
+    </section>
+    <section class="shell premium-section studio-section" aria-labelledby="studio-title">
+      <div class="studio-copy"><p class="eyebrow">Sites sob medida</p><h2 id="studio-title">Seu projeto merece<br><em>um endereço próprio.</em></h2><p>Conte o que você quer publicar, vender ou apresentar. A equipe combina com você o escopo, o orçamento e o prazo pelo Discord.</p><a class="button primary" data-ticket target="_blank" rel="noopener noreferrer">Pedir orçamento <span aria-hidden="true">↗</span></a></div>
+      <div class="studio-art" aria-hidden="true"><div class="studio-window"><div class="studio-window-bar"><i></i><i></i><i></i></div><div class="studio-window-body"><div class="studio-moon"></div><div class="studio-lines"><b></b><b></b><b></b><i></i></div></div></div></div>
+    </section>
+    <section class="buy-guide" id="como-funciona" aria-labelledby="guide-title"><div class="shell">
+      <div class="section-heading"><div><p class="eyebrow">Da escolha à entrega</p><h2 id="guide-title">Como comprar</h2></div><a href="pedidos.html" class="button secondary" data-orders-link>Consultar meu pedido <span aria-hidden="true">↗</span></a></div>
+      <ol class="steps">
+        <li><span aria-hidden="true">01</span><h3>Escolha seu produto</h3><p>Confira o que está incluído, a opção disponível e a modalidade de entrega.</p></li>
+        <li><span aria-hidden="true">02</span><h3>Pague com Pix</h3><p>Gere o Pix no checkout e envie o comprovante para a equipe conferir o pagamento.</p></li>
+        <li><span aria-hidden="true">03</span><h3>Acompanhe a entrega</h3><p>Veja o status ou baixe seu arquivo em Meus pedidos. Projetos sob medida seguem o combinado no ticket.</p></li>
+      </ol>
+    </div></section>
+    <section class="shell premium-section reviews" id="avaliacoes" aria-labelledby="reviews-title">
+      <div class="section-heading review-heading">
+        <div><p class="eyebrow">Experiências de compra</p><h2 id="reviews-title">Avaliações da loja</h2><p class="muted" id="reviews-message" role="status"></p></div>
+        <div class="review-actions">
+          <button type="button" class="button secondary" data-open-review aria-haspopup="dialog" hidden>Escrever avaliação</button>
+          <a class="button secondary" id="review-demo" href="?demo=1#avaliacoes" hidden>Testar avaliações ↗</a>
+          <div class="review-controls" role="group" aria-label="Navegar pelas avaliações" hidden>
+            <button type="button" class="icon-button" data-review-step="-1" aria-label="Avaliação anterior">‹</button>
+            <button type="button" class="icon-button" data-review-step="1" aria-label="Próxima avaliação">›</button>
+          </div>
+        </div>
+      </div>
+      <div class="review-window" role="region" aria-roledescription="carrossel" aria-label="Avaliações da loja" hidden>
+        <div class="review-scene"></div>
+      </div>
+      <div class="review-empty" id="review-empty">
+        <span class="review-empty-icon" aria-hidden="true">☆</span>
+        <div><h3>Ainda não há avaliações publicadas</h3><p>Já comprou na Moonlight? Entre na sua conta para acompanhar o pedido e compartilhar como foi sua experiência.</p></div>
+        <a class="button secondary" href="pedidos.html" data-orders-link>Ver meus pedidos <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+    <section class="shell premium-section help-section" id="suporte" aria-labelledby="faq-title">
+      <div class="help-intro">
+        <p class="eyebrow">Atendimento</p>
+        <h2 id="faq-title">Como podemos ajudar?</h2>
+        <p data-hours hidden></p>
+        <div class="help-channels" aria-label="Canais de atendimento">
+          <a class="help-channel" data-discord hidden><span class="help-channel-icon" aria-hidden="true">◉</span><span><strong>Fale pelo Discord</strong><small>Entre no servidor para abrir um ticket</small></span><span class="help-channel-arrow" aria-hidden="true">↗</span></a>
+          <a class="help-channel" data-support hidden><span class="help-channel-icon" aria-hidden="true">✉</span><span><strong>Envie um e-mail</strong><small>Inclua o número do pedido, se tiver</small></span><span class="help-channel-arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="help-faq">
+        <h3>Perguntas frequentes</h3>
+        <div class="faq-list">
+          <details name="support-faq" open><summary>Quando recebo meu produto?<span class="faq-indicator" aria-hidden="true"></span></summary><p>Arquivos com entrega automática ficam em Meus pedidos após a aprovação do Pix. A página do produto informa as condições para entregas manuais. Serviços por ticket seguem o orçamento combinado.</p></details>
+          <details name="support-faq"><summary>Como consulto um pedido sem conta?<span class="faq-indicator" aria-hidden="true"></span></summary><p>Guarde o número do pedido e o código privado exibidos no checkout. Use os dois dados na página <a href="pedidos.html" data-orders-link>Meus pedidos</a> para consultar em outro navegador.</p></details>
+          <details name="support-faq"><summary>Como peço cancelamento ou reembolso?<span class="faq-indicator" aria-hidden="true"></span></summary><p>Fale com a equipe informando o número do pedido ou do ticket. Veja as instruções na <a href="legal.html?pagina=reembolso" data-legal-link="reembolso">política de reembolso</a>.</p></details>
+        </div>
+      </div>
+    </section>
+    <section class="shell community-section" aria-label="Programas Moonlight">
+      <article id="vip"><h2>Moonlight VIP</h2><p>Consulte as condições de atendimento e dos cupons VIP.</p><a data-ticket target="_blank" rel="noopener noreferrer">Consultar benefícios ↗</a></article>
+      <article id="afiliados"><h2>Programa de afiliados</h2><p>Converse com a equipe sobre indicações com cupom e comissões.</p><a data-ticket target="_blank" rel="noopener noreferrer">Falar sobre afiliação ↗</a></article>
+    </section>
+  </main>
+  <footer class="footer"><div class="shell footer-grid">
+  <div><a class="brand" href="./" data-home aria-label="Moonlight Store, início"><img class="brand-logo" src="assets/images/moonlight-logo-120.png" width="44" height="40" alt=""><span>Moonlight<span class="brand-store">Store</span></span></a><p id="store-slogan" hidden></p><p>Assinaturas, soluções para Discord<br>e sites sob medida.</p></div>
+  <div><h2>Explore</h2><a href="./#catalogo" data-catalog-link>Catálogo</a><a href="pedidos.html" data-orders-link>Meus pedidos</a><a href="eventos.html" data-events-page>Eventos</a><a href="./#afiliados" data-section-link="afiliados">Afiliados</a></div>
+  <div data-contact-group><h2>Atendimento</h2><a data-discord hidden>Discord da loja</a><a data-support hidden>E-mail de suporte</a><p data-hours hidden></p></div>
+  <div><h2>Informações</h2><a href="legal.html?pagina=termos" data-legal-link="termos">Termos de uso</a><a href="legal.html?pagina=privacidade" data-legal-link="privacidade">Privacidade</a><a href="legal.html?pagina=reembolso" data-legal-link="reembolso">Reembolso</a></div>
+</div><div class="shell footer-end"><span>© 2026 Moonlight Store</span><span data-supplier hidden></span><a href="#conteudo">Voltar ao topo ↑</a></div></footer>
+  <dialog id="quick-search" class="modal quick-search" aria-labelledby="quick-search-title">
+    <div class="dialog-header"><h2 id="quick-search-title">Buscar na loja</h2><button type="button" class="icon-button" data-close aria-label="Fechar busca">×</button></div>
+    <div class="dialog-body">
+      <form role="search" id="quick-search-form" class="quick-search-form">
+        <label class="quick-search-field"><span class="search-glyph" aria-hidden="true"></span><input id="quick-search-input" type="search" role="combobox" aria-label="Produto ou categoria" aria-controls="quick-search-options" aria-autocomplete="list" aria-expanded="false" autocomplete="off" maxlength="100" placeholder="Produto ou categoria"></label>
+        <button type="submit" class="button primary">Ver catálogo</button>
+      </form>
+      <p id="quick-search-status" class="muted" role="status" aria-live="polite"></p>
+      <ul id="quick-search-options" role="listbox" aria-label="Sugestões de busca" hidden></ul>
+    </div>
+  </dialog>
+  <dialog id="review-dialog" class="modal" aria-labelledby="review-title">
+    <div class="dialog-header"><h2 id="review-title">Criar avaliação</h2><button class="icon-button" type="button" data-close aria-label="Fechar avaliação">×</button></div>
+    <form class="dialog-body stack" id="review-form">
+      <label for="review-product">Produto comprado</label>
+      <select id="review-product" name="product" required></select>
+      <fieldset class="review-rating">
+        <legend>Nota em estrelas</legend>
+        <div class="review-rating-options">
+          <label class="review-rate-option"><input type="radio" name="rating" value="1" aria-label="1 estrela" required><span aria-hidden="true">★</span></label>
+          <label class="review-rate-option"><input type="radio" name="rating" value="2" aria-label="2 estrelas"><span aria-hidden="true">★</span></label>
+          <label class="review-rate-option"><input type="radio" name="rating" value="3" aria-label="3 estrelas"><span aria-hidden="true">★</span></label>
+          <label class="review-rate-option"><input type="radio" name="rating" value="4" aria-label="4 estrelas"><span aria-hidden="true">★</span></label>
+          <label class="review-rate-option"><input type="radio" name="rating" value="5" aria-label="5 estrelas"><span aria-hidden="true">★</span></label>
+        </div>
+      </fieldset>
+      <label for="review-feedback">O que você achou?</label>
+      <textarea id="review-feedback" name="feedback" rows="4" minlength="15" maxlength="500" required placeholder="Conte como foi sua experiência com o produto."></textarea>
+      <p class="fine-print">Ao publicar, seu primeiro nome e a inicial do sobrenome aparecem na vitrine.</p>
+      <p class="notice" id="review-notice" role="status" hidden></p>
+      <a class="button secondary" id="review-account-link" hidden>Entrar ou acessar meus pedidos</a>
+      <button class="button primary" id="review-submit" type="submit">Enviar avaliação</button>
+    </form>
+  </dialog>
+  <dialog id="review-detail-dialog" class="modal" aria-labelledby="review-detail-title">
+    <div class="dialog-header"><h2 id="review-detail-title">Avaliação</h2><button class="icon-button" type="button" data-close aria-label="Fechar detalhes">×</button></div>
+    <div class="dialog-body stack" id="review-detail-body"></div>
+  </dialog>
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+  <dialog id="cart-dialog" class="drawer" aria-labelledby="cart-title">
+    <div class="dialog-header"><div><h2 id="cart-title">Seu carrinho</h2><p class="muted" id="cart-description"></p></div><button type="button" class="icon-button" data-close aria-label="Fechar carrinho">×</button></div>
+    <div class="drawer-body" id="cart-items"></div>
+    <div class="drawer-footer" id="cart-summary" hidden>
+      <div class="total-row"><span>Subtotal</span><strong id="cart-total"></strong></div>
+      <button type="button" class="button primary wide" id="open-checkout">Finalizar compra</button>
+    </div>
+  </dialog>
+  <dialog id="checkout-dialog" class="modal" aria-labelledby="checkout-title">
+    <div class="dialog-header"><div><h2 id="checkout-title">Finalizar compra</h2><p class="muted" id="checkout-progress" role="status"></p></div><button type="button" class="icon-button" data-close aria-label="Fechar checkout">×</button></div>
+    <div class="dialog-body" id="checkout-body">
+      <ol id="checkout-steps" class="checkout-steps" aria-label="Etapas da compra" hidden>
+        <li>Resumo</li><li>Pagamento</li><li>Acompanhamento</li>
+      </ol>
+      <div id="checkout-notice" class="notice" role="status" hidden></div>
+      <form id="checkout-form" class="stack" method="post">
+        <div class="form-grid"><label>Nome completo<input id="customer-name" name="name" autocomplete="name" maxlength="120" required></label><label>E-mail<input id="customer-email" name="email" type="email" autocomplete="email" maxlength="254" required></label></div>
+        <label>Usuário do Discord <span class="muted">(opcional)</span><input id="customer-discord" name="discord" maxlength="80" placeholder="Seu usuário"></label>
+        <div><label for="coupon">Cupom de desconto</label><div class="inline-form"><input id="coupon" maxlength="40" autocomplete="off" placeholder="Código do cupom"><button class="button secondary" type="button" id="apply-coupon">Aplicar</button></div></div>
+        <div id="checkout-summary" class="summary"></div>
+        <label class="check-field"><input name="terms" type="checkbox" required><span>Li os <a href="legal.html?pagina=termos" target="_blank" rel="noopener">termos de uso</a> e a <a href="legal.html?pagina=reembolso" target="_blank" rel="noopener">política de reembolso</a>.</span></label><p class="fine-print">A equipe confirma o pagamento após analisar o comprovante.</p>
+        <button class="button primary wide" id="generate-pix" type="submit">Gerar código Pix</button>
+      </form>
+      <section id="payment-stage" class="stack" aria-labelledby="pix-title" hidden>
+        <div class="payment-top"><div><h3 id="pix-title">Pagamento via Pix</h3><p class="muted" id="pix-recipient"></p></div><strong id="pix-total" class="gold"></strong></div>
+        <div id="pix-qr" class="qr-box" aria-hidden="true"></div>
+        <div id="pix-code-wrap"><label for="pix-code">Pix Copia e Cola</label><div class="inline-form"><input id="pix-code" readonly><button class="button secondary" type="button" id="copy-pix">Copiar</button></div></div>
+        <form id="receipt-form" class="stack" method="post">
+          <label class="receipt-picker">Comprovante do pagamento <span class="muted">· JPG, PNG ou WebP até 5 MB</span><input id="receipt-file" type="file" accept="image/jpeg,image/png,image/webp" required></label>
+          <p id="receipt-details" class="muted receipt-details" role="status" hidden></p>
+          <button class="button primary wide" id="submit-receipt" type="submit">Enviar comprovante</button>
+        </form>
+      </section>
+      <section id="success-stage" class="stack success-stage" aria-labelledby="success-title" hidden>
+        <div class="success-mark" aria-hidden="true">✓</div><h3 id="success-title" tabindex="-1">Comprovante recebido</h3><p class="muted">Seu pagamento está em análise.</p>
+        <div id="follow-details" class="summary"></div>
+        <div class="actions"><a class="button primary" id="follow-order">Acompanhar pedido</a><button type="button" class="button secondary" id="copy-order">Copiar dados</button></div>
+      </section>
+    </div>
+  </dialog>
+  <script src="assets/js/page-entry.js" data-entry="main"></script>
+</body>
+</html>
+

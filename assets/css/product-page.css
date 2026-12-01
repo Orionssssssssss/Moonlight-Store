@@ -1,0 +1,63 @@
+.moonlight-shop .product { border-radius: 1rem; }
+.product-link { display: flex; flex: 1; min-width: 0; flex-direction: column; padding: .4rem; border-radius: inherit; transition: transform 135ms var(--ease); }
+.product-link:active:not(:focus-visible) { transform: scale(.99); }
+.product-link:focus-visible { outline-offset: -3px; }
+.product-link .product-art { border-radius: .72rem; border: 0; }
+.moonlight-shop .product-link .product-info { gap: .55rem; padding: .68rem .55rem .5rem; }
+.moonlight-shop .product-link h3 { margin: 0; font-size: 1.08rem; }
+.card-price { display: flex; align-items: baseline; gap: .12rem .3rem; flex-wrap: wrap; margin-top: auto; }
+.card-price-label { flex-basis: 100%; }
+.card-price-label, .card-price-pix { font-size: .84rem; color: var(--muted); }
+.card-price strong { font-size: 1.34rem; line-height: 1.12; color: var(--accent); }
+.product-delivery-tag { position: absolute; inset: .65rem .65rem auto auto; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: #101a2c; color: var(--accent); }
+
+.product-breadcrumb { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem; margin-bottom: 1.4rem; color: var(--muted); font-size: .92rem; overflow-wrap: anywhere; }
+.product-breadcrumb a { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
+.product-breadcrumb [aria-current]::before { content: "/"; margin-right: .55rem; color: var(--muted); }
+.product-layout {
+  display: grid;
+  grid-template-areas: "image purchase" "about purchase";
+  grid-template-columns: minmax(0, 1.26fr) minmax(0, 1fr);
+  grid-template-rows: max-content 1fr;
+  align-items: start;
+  gap: clamp(1rem, 3vw, 2rem);
+}
+.product-layout:has(> .product-about[hidden]) {
+  grid-template-areas: "image purchase";
+  grid-template-rows: auto;
+}
+.product-showcase { grid-area: image; }
+.product-purchase { grid-area: purchase; }
+.product-about { grid-area: about; }
+.product-showcase { margin: 0; position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 1.25rem; background: radial-gradient(ellipse at 55% 40%, #263b57, #0b1526); }
+.product-showcase img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #0b1423; }
+.moonlight-shop .product-purchase, .moonlight-shop .product-about { display: grid; gap: 1rem; min-width: 0; border-radius: 1.25rem; padding: clamp(1rem, 3vw, 1.8rem); }
+.product-purchase h1 { font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.06; }
+.product-purchase .moon-eyebrow { margin: 0; }
+.product-purchase .moon-eyebrow:empty { display: none; }
+.product-facts { display: flex; gap: .55rem; flex-wrap: wrap; margin: 0; }
+.product-facts div { flex: 1 1 8.5rem; border: 1px solid var(--line); border-radius: .65rem; padding: .55rem .7rem; }
+.product-facts dt { color: var(--muted); font-size: .82rem; }
+.product-facts dd { margin: .1rem 0 0; font-size: .92rem; font-weight: 700; }
+.detail-price { display: flex; gap: .15rem .55rem; align-items: baseline; flex-wrap: wrap; }
+.detail-price strong { font: 700 clamp(2rem, 4vw, 2.7rem)/1 "Space Grotesk", sans-serif; color: var(--accent); }
+.detail-price span, .detail-price del { color: var(--muted); }
+.detail-price small { flex-basis: 100%; color: var(--muted); }
+.product-variations { min-width: 0; padding: 0; margin: 0; border: 0; }
+.product-variations legend { padding: 0 0 .45rem; font-weight: 750; }
+#product-options, .product-purchase-actions { display: grid; gap: .45rem; }
+.product-option { cursor: pointer; min-height: 52px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .55rem; padding: .55rem .65rem; border: 1px solid var(--line); border-radius: .65rem; overflow-wrap: anywhere; }
+.product-option:has(:checked) { border-color: var(--accent); background: #ffbd5312; }
+.product-option input { width: auto; margin: 0; accent-color: var(--accent); }
+.product-option small { display: block; color: var(--muted); font-weight: 500; }
+.product-option b { color: var(--accent); text-align: right; }
+.product-purchase-actions .notice { margin: 0; }
+.product-about p { max-width: 82ch; color: var(--muted); }
+.product-about h3 { margin-bottom: .35rem; }
+@media (max-width: 750px) {
+  .product-layout { grid-template-areas: "image" "purchase" "about"; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
+  .product-layout:has(> .product-about[hidden]) { grid-template-areas: "image" "purchase"; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .product-link { transition: none; }
+}
