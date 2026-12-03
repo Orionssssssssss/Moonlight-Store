@@ -54,6 +54,8 @@
 .premium .brand { gap: .7rem; font-size: 1.05rem; font-weight: 800; letter-spacing: -.045em; }
 .premium .brand-store { color: #ffc74f; font-size: .61rem; letter-spacing: .2em; text-transform: uppercase; margin-top: .23rem; }
 .premium .brand .brand-logo { flex: none; width: 44px; height: 40px; object-fit: contain; }
+.premium .topbar .brand-mascot { width: 54px; height: 49px; object-fit: contain; filter: drop-shadow(0 3px 8px #0008); }
+.premium .topbar .brand-wordmark { flex: none; width: auto; height: 38px; object-fit: contain; transform: translateY(2px); filter: drop-shadow(0 2px 7px #000a); }
 .premium .nav-links { gap: clamp(1rem, 2.65vw, 2.3rem); }
 .premium .nav-links a { color: #c6d4e6; font-size: .79rem; min-height: 44px; display: flex; align-items: center; }
 .premium .nav-links a:hover { color: var(--text); }
@@ -292,6 +294,8 @@
   .premium .nav-links { gap: .65rem; }
   .premium .nav-links a { font-size: .73rem; }
   .premium .topbar .brand { gap: .35rem; font-size: .84rem; }
+  .premium .topbar .brand-mascot { width: 34px; height: 31px; }
+  .premium .topbar .brand-wordmark { height: 21px; }
   .premium .header-actions { gap: .32rem; }
   .premium .header-actions .button { padding-inline: .48rem; font-size: .7rem; }
 }
@@ -363,5 +367,7 @@ html:has(body.premium) { scrollbar-color: #445977 #0a1322; }
 .premium .account-portal .account-mark { height: auto; }
 @media(max-width: 450px) {
   .premium .topbar .brand .brand-logo { width: 35px; height: 32px; }
+  .premium .topbar .brand-mascot { width: 38px; height: 34px; }
+  .premium .topbar .brand-wordmark { height: 24px; }
   .premium .account-link { gap: .4rem; }
 }
