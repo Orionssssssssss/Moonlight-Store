@@ -28,7 +28,7 @@ export function createReviewReel(section, openReview) {
   let resumeTimer = 0;
 
   function createCard(review) {
-    const badge = review.example ? "Demonstração" : review.preview ? "Prévia local" : review.purchase_verified ? "Compra verificada" : "Compra declarada";
+    const badge = review.example ? "Demonstração" : review.preview ? "Prévia local" : review.purchase_verified ? "Compra verificada" : "Avaliação publicada";
     const node = el("button", { type: "button", class: "review-card" },
       el("span", { class: "review-card-top" },
         el("span", { class: "review-initial", "aria-hidden": "true" }, Array.from((review.author_name || "").trim())[0]?.toUpperCase() || "✦"),

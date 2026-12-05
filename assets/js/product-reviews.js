@@ -36,7 +36,7 @@ export function setupReviews() {
       stars(review.rating), el("p", { class: "review-detail-copy" }, review.body),
       el("strong", {}, review.product_name),
       el("p", { class: "muted" }, review.example ? "Modelo da vitrine de demonstração." :
-        review.preview ? "Avaliação da prévia local." : review.purchase_verified ? "Compra verificada." : "Compra por ticket declarada pelo cliente."));
+        review.preview ? "Avaliação da prévia local." : review.purchase_verified ? "Compra verificada." : "Avaliação publicada pelo cliente."));
     showDialog(detail, button);
   });
 
@@ -123,7 +123,6 @@ export function setupReviews() {
     signIn.hidden = true;
     busy(submit, "Enviando…", async () => {
       try {
-        let pendingModeration = false;
         if (simulated) {
           const row = { id: crypto.randomUUID(), author_name: "Seu feedback", product_name: product.name,
             rating, body, preview: true };
@@ -132,18 +131,14 @@ export function setupReviews() {
         } else {
           if (!live) throw new Error("O envio está indisponível nesta prévia.");
           const review = await storeApi("review_add", { product_id: product.id, rating, feedback: body });
-          pendingModeration = review.moderation_status === "pendente";
-          if (!pendingModeration) {
-            feedRequest++;
-            feedState = "ready";
-            shown = [review, ...shown.filter(item => item.id !== review.id)].slice(0, 40);
-            redraw();
-          }
+          feedRequest++;
+          feedState = "ready";
+          shown = [review, ...shown.filter(item => item.id !== review.id)].slice(0, 40);
+          redraw();
         }
         form.reset();
         dialog.close();
-        toast(simulated ? "Avaliação salva nesta prévia." : pendingModeration
-          ? "Avaliação enviada para análise." : "Sua avaliação foi publicada.");
+        toast(simulated ? "Avaliação salva nesta prévia." : "Sua avaliação foi publicada.");
       } catch (error) {
         signIn.hidden = error.status !== 401;
         setNotice(notice, error.message || "Não foi possível enviar a avaliação.", true);
